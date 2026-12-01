@@ -16,18 +16,15 @@ namespace DentalClinicManagement.Models
         public string Address { get; set; } =string.Empty;
 
         [Required]
-        [StringLength(10)]
-        public string Sex { get; set; } =string.Empty;   
+        public int Age { get; set; }
 
         [StringLength(20)]
         public string? ContactNumber { get; set; }
-
-        [DataType(DataType.Date)]
-        public DateTime? DateOfBirth { get; set; }
-
         public DateTime DateRegistered { get; set; } = DateTime.Now;
 
-        public string? MedicalHistory { get; set; }
-        public string? DentalHistory { get; set; }
+        internal int ToString(object age)
+        {
+            throw new NotImplementedException();
+        }
     }
 }

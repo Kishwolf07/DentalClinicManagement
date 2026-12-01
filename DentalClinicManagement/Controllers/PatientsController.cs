@@ -59,14 +59,7 @@ namespace DentalClinicManagement.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create([Bind("FullName,Address,Sex,ContactNumber,DateOfBirth,MedicalHistory,DentalHistory")] Patient patient)
         {
-            if (patient.DateOfBirth.HasValue && patient.DateOfBirth.Value.Date > DateTime.Today)
-            {
-                ModelState.AddModelError("DateOfBirth", "Date of Birth cannot be in the future.");
-            }
-            if(patient.Sex != "Male" && patient.Sex != "Female")
-            {
-                ModelState.AddModelError("Sex", "Select a valid sex.");
-            }
+            
             if (ModelState.IsValid)
             {
                 patient.DateRegistered = DateTime.Now;
@@ -95,20 +88,13 @@ namespace DentalClinicManagement.Controllers
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id,
-        [Bind("PatientId,FullName,Address,Sex,ContactNumber,DateOfBirth,MedicalHistory,DentalHistory")] Patient patient)
+        [Bind("PatientId,FullName,Age,Address,ContactNumber")] Patient patient)
         {
             if (id != patient.PatientId)
             {
                 return BadRequest();
             }
-            if (patient.DateOfBirth.HasValue && patient.DateOfBirth.Value.Date > DateTime.Today)
-            {
-                ModelState.AddModelError("DateOfBirth", "Date of Birth cannot be in the future.");
-            }
-            if (patient.Sex != "Male" && patient.Sex != "Female")
-            {
-                ModelState.AddModelError("Sex", "Select a valid sex. ");
-            }
+           
             if (!ModelState.IsValid)
             {
                 return View(patient);
@@ -121,12 +107,8 @@ namespace DentalClinicManagement.Controllers
 
             existingPatient.FullName = patient.FullName;
             existingPatient.Address = patient.Address;
-            existingPatient.Sex = patient.Sex;
+            existingPatient.Age = patient.Age;
             existingPatient.ContactNumber = patient.ContactNumber;
-            existingPatient.DateOfBirth = patient.DateOfBirth;
-            existingPatient.MedicalHistory = patient.MedicalHistory;
-            existingPatient.DentalHistory = patient.DentalHistory;
-
             await _context.SaveChangesAsync();
             TempData["SuccessMessage"] = "Patient updated successfully!";
             return RedirectToAction(nameof(Index));

@@ -19,29 +19,20 @@
         <td>@Model.Address</td>
     </tr>
     <tr>
-        <th>Sex</th>
-        <td>@Model.Sex</TD>
+        <th>Age</th>
+        <td>@Model.Age</td>
     </tr>
+
     <tr>
         <th>Contact Number</th>
         <td>@(Model.ContactNumber ?? "Not provided")</td>
     </tr>
-    <tr>
-        <th>Date of Birth</th>
-        <td>@(Model.DateOfBirth?.ToString("MM/dd/yyyy") ?? "Not provided")</td>
-    </tr>
+
     <tr>
         <th>Date Registered</th>
         <td>@Model.DateRegistered.ToString("MM/dd/yyyy")</td>
     </tr>
-    <tr>
-        <th>Medical History</th>
-        <td>@(Model.MedicalHistory ?? "Not provided")</td>
-    </tr>
-    <tr>
-        <th>Dental History</th>
-        <td>@(Model.DentalHistory ?? "Not provided")</td>
-    </tr>
+
 </table>
 
 <a asp-action="Index" class="btn btn-secondary">Back to Patient List</a>

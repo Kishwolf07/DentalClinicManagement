@@ -15,41 +15,21 @@
     </div>
 
     <div class="mb-3">
-        <label asp-for="Address">Address</label>
-        <input asp-for="Address" class="form-control" />
-        <span asp-validation-for="Address" class="text-danger"></span>
+        <label asp-for="Age">Age</label>
+        <input asp-for="Age" class="form-control" />
+        <span asp-validation-for="Age" class="text-danger"></span>
     </div>
 
     <div class="mb-3">
-        <label asp-for="Sex">Sex</label>
-        <select asp-for="Sex" class="form-select">
-            <option value="">Select Sex</option>
-            <option value="Male">Male</option>
-            <option value="Female">Female</option>
-        </select>
-        <span asp-validation-for="Sex" class="text-danger"></span>
+        <label asp-for="Address">Address</label>
+        <input asp-for="Address" class="form-control" />
+        <span asp-validation-for="Address" class="text-danger"></span>
     </div>
     
     <div class="mb-3">
         <label asp-for="ContactNumber">Contact Number</label>
         <input asp-for="ContactNumber" class="form-control"/>
         <span asp-validation-for="ContactNumber" class="text-danger"></span>
-    </div>
-
-    <div class="mb-3">
-        <label asp-for="DateOfBirth">Date of Birth</label>
-        <input asp-for="DateOfBirth" type="date" class="form-control"/>
-        <span asp-validation-for="DateOfBirth" class="text-danger"></span>
-    </div>
-
-    <div class="mb-3">
-        <label asp-for="MedicalHistory">Medical History</label>
-        <textarea asp-for="MedicalHistory" class="form-control"></textarea>
-    </div>
-
-    <div class="mb-3">
-        <label asp-for="DentalHistory">Dental History</label>
-        <textarea asp-for="DentalHistory" class="form-control"></textarea>
     </div>
 
     <button type="submit" class="btn btn-primary">
