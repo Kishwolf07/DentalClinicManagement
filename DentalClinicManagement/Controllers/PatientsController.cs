@@ -57,7 +57,7 @@ namespace DentalClinicManagement.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("FullName,Address,Sex,ContactNumber,DateOfBirth,MedicalHistory,DentalHistory")] Patient patient)
+        public async Task<IActionResult> Create([Bind("PatientId,FullName,Age,Address,ContactNumber")] Patient patient)
         {
             
             if (ModelState.IsValid)

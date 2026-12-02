@@ -14,4 +14,6 @@ namespace DentalClinicManagement.Models
         public int ServiceCost { get; set; }
 
         public string ServiceDescription { get; set; }
+    }
+}
 
