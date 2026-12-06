@@ -14,10 +14,10 @@ namespace DentalClinicManagement.Controllers
             _context = context;
         }
         [HttpGet]
-        public async Task<IActionResult> Index(string searchString)
+        public async Task<IActionResult> Index(string searchString, bool showInactive = false)
         {
             var services = _context.Services.AsNoTracking()
-                .Where(s => s.IsActive); // Only show active services
+                .Where(s => showInactive ? !s.IsActive : s.IsActive);
 
             if (!string.IsNullOrWhiteSpace(searchString))
             {
@@ -31,8 +31,14 @@ namespace DentalClinicManagement.Controllers
                     services = services.Where(s => s.ServiceName.Contains(searchString));
                 }
             }
-            var serviceList = await services.OrderBy(s => s.ServiceName).ToListAsync();
+            var serviceList = await services
+                .OrderBy(s => s.ServiceName).
+                ToListAsync();
+
+           
+
             ViewBag.SearchString = searchString; // Preserve the search string in the view
+            ViewBag.ShowInactive = showInactive; // Preserve the showInactive state in the view
 
             return View(serviceList);
         }
@@ -127,6 +133,21 @@ namespace DentalClinicManagement.Controllers
             service.IsActive = false;
             await _context.SaveChangesAsync();
             TempData["SuccessMessage"] = "Service deactivated successfully!";
+            return RedirectToAction(nameof(Index));
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Restore(int id)
+        {
+            var service = await _context.Services.FindAsync(id);
+            if (service == null)
+            {
+                return NotFound();
+            }
+            service.IsActive = true;
+            await _context.SaveChangesAsync();
+            TempData["SuccessMessage"] = "Service restored successfully!";
             return RedirectToAction(nameof(Index));
         }
 
