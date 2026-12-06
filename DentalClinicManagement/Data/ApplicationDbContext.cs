@@ -9,6 +9,7 @@ namespace DentalClinicManagement.Data
         {
         }
         public DbSet<Patient> Patients { get; set; }
+        public DbSet<Service> Services { get; set; }
 
     }
 }

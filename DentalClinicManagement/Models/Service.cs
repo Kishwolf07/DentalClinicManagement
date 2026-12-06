@@ -1,4 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using Microsoft.EntityFrameworkCore;
+using System.ComponentModel.DataAnnotations;
 
 namespace DentalClinicManagement.Models
 {
@@ -7,13 +8,19 @@ namespace DentalClinicManagement.Models
         [Key]
         public int ServiceId { get; set; }
 
-        [Required]
+        [Required(ErrorMessage ="Service Name is required.")]
         [StringLength(150)]
         public string ServiceName { get; set; } = string.Empty;
-        [Required]
-        public int ServiceCost { get; set; }
 
-        public string ServiceDescription { get; set; }
+        [Precision(10, 2)]
+        [Range(typeof(decimal), "0", "99999999.99",
+            ErrorMessage = "Please enter a valid service cost.")]
+        public decimal ServiceCost { get; set; }
+
+
+        public string? ServiceDescription { get; set; }
+
+        public bool IsActive { get; set; } = true;
     }
 }
 

@@ -41,7 +41,6 @@ else
                 <th>Full Name</th>
                 <th>Age</th>
                 <th>Contact Number</th>
-                <th>Date Registered</th>  
                 <th>Actions</th>
             </tr>
         </thead>
@@ -54,7 +53,6 @@ else
                     <td>@patient.FullName</td>
                     <td>@patient.Age.ToString()</td>
                     <td>@patient.ContactNumber</td>
-                    <td>@patient.DateRegistered.ToString("MM/dd/yyyy")</td>
                     <td>
                         <a asp-action="Details" asp-route-id="@patient.PatientId" class="btn btn-info btn-sm">
                             View

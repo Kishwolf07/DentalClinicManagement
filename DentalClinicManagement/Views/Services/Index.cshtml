@@ -1,0 +1,77 @@
+﻿@model IEnumerable<DentalClinicManagement.Models.Service>
+@{
+    ViewData["Title"] = "Service Management";
+}
+<h2>Service Management</h2>
+
+@if(TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["SuccessMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+
+ <div class="d-flex justify-content-between align-items-center mb-3">
+     <a asp-action="Create" class="btn btn-primary">Add Service</a>
+
+     <form asp-action="Index" method="get" class="d-flex">
+         <input type="text" name="searchString" value="@ViewBag.SearchString" 
+                class="form-control me-2" placeholder="Search by Service Id or Name" />
+
+          <button type="submit" class="btn btn-primary">
+              Search
+          </button>
+
+          <a asp-action="Index" class="btn btn ms-2">
+              Clear
+          </a>
+     </form>
+ </div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        No Active Services found.
+    </div>
+}
+else
+{
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>Service ID</th>
+                <th>Service Name</th>
+                <th>Service Cost</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var service in Model)
+            {
+                <tr>
+                    <td>@service.ServiceId</td>
+                    <td>@service.ServiceName</td>
+                    <td>₱@service.ServiceCost.ToString("N2")</td>
+                    <td>
+                        <a asp-action="Details" asp-route-id="@service.ServiceId" class="btn btn-info btn-sm">
+                            View
+                        </a>
+
+                        <a asp-action="Edit" asp-route-id="@service.ServiceId" class="btn btn-primary btn-sm">
+                            Edit
+                        </a>
+
+                       <form asp-action="Deactivate" asp-route-id="@service.ServiceId" 
+                           method="post" style="display:inline;">                    
+                       <button type="submit" class="btn btn-danger btn-sm">
+                        Deactivate
+                       </button>
+                    </form>
+                    </td>            
+                </tr>
+            }
+        </tbody>
+    </table>
+}

@@ -1,0 +1,31 @@
+﻿@model DentalClinicManagement.Models.Service
+@{
+    ViewData["Title"] = "Service Details";
+}
+
+<h2>Service Details</h2>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Service ID</th>
+        <td>@Model.ServiceId</td>
+    </tr>
+    <tr>
+        <th>Service Name</th>
+        <td>@Model.ServiceName</td>
+    </tr>
+    <tr>
+        <th>Service Cost</th>
+        <td>₱@Model.ServiceCost.ToString("N2")</td>
+    </tr>
+    <tr>
+        <th>Description</th>
+        <td>@(Model.ServiceDescription ?? "Not provided")</td>
+    </tr>
+    <tr>
+        <th>Status</th>
+        <td>@(Model.IsActive ? "Active" : "Inactive")</td>
+    </tr>
+</table>
+
+<a asp-action="Index" class="btn btn-secondary">Back to Service List</a>
