@@ -1,0 +1,85 @@
+﻿@model DentalClinicManagement.Models.Personnel
+@{
+    ViewData["Title"] = "Edit Personnel";
+}
+
+<h2>Edit Personnel</h2>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="PersonnelId" />
+
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+    <div class="mb-3">
+        <label asp-for="FullName" class="form-label">Full Name</label>
+        <input asp-for="FullName" class="form-control" />
+        <span asp-validation-for="FullName" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="ContactNumber" class="form-label">Contact Number</label>
+        <input asp-for="ContactNumber" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Address" class="form-label">Address</label>
+        <textarea asp-for="Address" class="form-control" rows="2"></textarea>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Position" class="form-label">Position</label>
+        <select asp-for="Position" class="form-select" id="Position">
+            <option value="">-- Select Position --</option>
+            <option value="Dentist">Dentist</option>
+            <option value="Secretary">Secretary</option>
+        </select>
+        <span asp-validation-for="Position" class="text-danger"></span>
+    </div>
+
+    <div id="dentistSchedule" style="display:none;">
+        <h5>Dentist Duty Schedule</h5>
+
+        <div class="mb-3">
+            <label asp-for="DutyDays" class="form-label">Duty Days</label>
+            <input asp-for="DutyDays" class="form-control"
+                   placeholder="e.g. Monday, Wednesday, Friday" />
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="StartTime" class="form-label">Start Time</label>
+            <input asp-for="StartTime" type="time" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="EndTime" class="form-label">End Time</label>
+            <input asp-for="EndTime" type="time" class="form-control" />
+        </div>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Update Personnel</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        const positionSelect = document.getElementById("Position");
+        const dentistSchedule = document.getElementById("dentistSchedule");
+
+        function toggleDentistSchedule() {
+            if (positionSelect.value === "Dentist") {
+                dentistSchedule.style.display = "block";
+            } else {
+                dentistSchedule.style.display = "none";
+
+                document.getElementById("DutyDays").value = "";
+                document.getElementById("StartTime").value = "";
+                document.getElementById("EndTime").value = "";
+            }
+        }
+
+        positionSelect.addEventListener("change", toggleDentistSchedule);
+        toggleDentistSchedule();
+    </script>
+}

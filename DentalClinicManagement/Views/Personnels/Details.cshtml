@@ -1,0 +1,48 @@
+﻿@model DentalClinicManagement.Models.Personnel
+
+@{
+    ViewData["Title"] = "Personnel Details";
+}
+
+<h2>Personnel Details</h2>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Personnel ID</th>
+        <td>@Model.PersonnelId</td>
+    </tr>
+    <tr>
+        <th>Full Name</th>
+        <td>@Model.FullName</td>
+    </tr>
+    <tr>
+        <th>Contact Number</th>
+        <td>@(Model.ContactNumber ?? "Not provided")</td>
+    </tr>
+    <tr>
+        <th>Address</th>
+        <td>@(Model.Address ?? "Not provided")</td>
+    </tr>
+    <tr>
+        <th>Position</th>
+        <td>@Model.Position</td>
+    </tr>
+    <tr>
+        <th>Duty Days</th>
+        <td>@(Model.DutyDays ?? "Not assigned")</td>
+    </tr>
+    <tr>
+        <th>Start Time</th>
+        <td>@(Model.StartTime?.ToString(@"hh\:mm") ?? "Not assigned")</td>
+    </tr>
+    <tr>
+        <th>End Time</th>
+        <td>@(Model.EndTime?.ToString(@"hh\:mm") ?? "Not assigned")</td>
+    </tr>
+    <tr>
+        <th>Date Registered</th>
+        <td>@Model.DateRegistered.ToString("MMMM dd, yyyy")</td>
+    </tr>
+</table>
+
+<a asp-action="Index" class="btn btn-secondary">Back to List</a>

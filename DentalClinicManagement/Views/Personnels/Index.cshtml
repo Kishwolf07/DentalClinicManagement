@@ -1,0 +1,132 @@
+﻿@model IEnumerable<DentalClinicManagement.Models.Personnel>
+@{
+    ViewData["Title"] = "Personnel Management";
+}
+
+<h2>Personnel Management</h2>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["SuccessMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+
+    <a asp-action="Create" class="btn btn-primary">
+        Add Personnel
+    </a>
+
+    <div class="d-flex gap-2">
+
+        <form asp-action="Index" method="get" class="d-flex">
+            <input type="hidden" name="showInactive" value="@ViewBag.ShowInactive" />
+
+            <input type="text"
+                   name="searchString"
+                   value="@ViewBag.SearchString"
+                   class="form-control me-2"
+                   placeholder="Search by Personnel ID or Name" />
+
+            <button type="submit" class="btn btn-primary">
+                Search
+            </button>
+
+            <a asp-action="Index"
+               asp-route-showInactive="@ViewBag.ShowInactive"
+               class="btn btn-secondary ms-2">
+                Clear
+            </a>
+        </form>
+
+        @if (ViewBag.ShowInactive == true)
+        {
+            <a asp-action="Index" class="btn btn-success text-nowrap">
+                View Active Personnel
+            </a>
+        }
+        else
+        {
+            <a asp-action="Index"
+               asp-route-showInactive="true"
+               class="btn btn-secondary text-nowrap">
+                View Inactive Personnel
+            </a>
+        }
+
+    </div>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        @(ViewBag.ShowInactive == true
+            ? "No inactive personnel found."
+            : "No active personnel found.")
+</div>
+}
+else
+{
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>Personnel ID</th>
+                <th>Full Name</th>
+                <th>Position</th>
+                <th>Duty Days</th>
+                <th>Contact Number</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var personnel in Model)
+            {
+                <tr>
+                    <td>@personnel.PersonnelId</td>
+                    <td>@personnel.FullName</td>
+                    <td>@personnel.Position</td>
+                    <td>@(personnel.DutyDays ?? "Not assigned")</td>
+                    <td>@(personnel.ContactNumber ?? "Not provided")</td>
+                    <td>
+                        <a asp-action="Details"
+                           asp-route-id="@personnel.PersonnelId"
+                           class="btn btn-info btn-sm">
+                            View
+                        </a>
+
+                        @if (ViewBag.ShowInactive == true)
+                        {
+                            <form asp-action="Restore"
+                                  asp-route-id="@personnel.PersonnelId"
+                                  method="post"
+                                  style="display:inline;">
+                                <button type="submit" class="btn btn-success btn-sm">
+                                    Restore
+                                </button>
+                            </form>
+                        }
+                        else
+                        {
+                            <a asp-action="Edit"
+                               asp-route-id="@personnel.PersonnelId"
+                               class="btn btn-primary btn-sm">
+                                Edit
+                            </a>
+
+                            <form asp-action="Deactivate"
+                                  asp-route-id="@personnel.PersonnelId"
+                                  method="post"
+                                  style="display:inline;">
+                                <button type="submit" class="btn btn-danger btn-sm">
+                                    Deactivate
+                                </button>
+                            </form>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
