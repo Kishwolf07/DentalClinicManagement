@@ -7,9 +7,11 @@
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/DentalClinicManagement.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/lib/bootstrap-icons/font/bootstrap-icons.min.css" />
+
 </head>
 <body>
-    <div class="d-flex" min-vh-100>
+    <div class="d-flex min-vh-100">
         <!----Sidebar--->
         <aside class="bg-dark text-white p-3 min-vh-100" style="width: 250px; flex-shrink: 0;">
             <h5 class="mb-4">Dr. Barino Dental Clinic</h5>
@@ -26,9 +28,6 @@
 
         <!--Main Content-->
         <div class="flex-grow-1 d-flex flex-column">
-            <header class="bg-white border-bottom p-3">
-                <h5 class="mb-0">@ViewData["Title"]</h5>
-            </header>
 
             <main role="main" class="container-fluid p-4 flex-grow-1">
                 @RenderBody()

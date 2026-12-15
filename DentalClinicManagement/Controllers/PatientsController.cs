@@ -13,6 +13,7 @@ namespace DentalClinicManagement.Controllers
         {
             _context = context;
         }
+        //PATIENT LIST AND SEARCH FUNCTIONALITY
         [HttpGet]
         public async Task<IActionResult> Index(string? searchString)
         {
@@ -35,6 +36,7 @@ namespace DentalClinicManagement.Controllers
             return View(await patients.OrderBy(p => p.FullName).ToListAsync());
         }
 
+        //PATIENT DETAILS
         [HttpGet]
         public async Task<IActionResult> Details(int id)
         {
@@ -55,6 +57,8 @@ namespace DentalClinicManagement.Controllers
             return View();
         }
 
+        //ADD PATIENT
+
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create([Bind("PatientId,FullName,Age,Address,ContactNumber")] Patient patient)
@@ -68,11 +72,13 @@ namespace DentalClinicManagement.Controllers
 
                 TempData["SuccessMessage"] = "Patient registered successfully!";
 
-                return RedirectToAction(nameof(Create));
+                return RedirectToAction(nameof(Index));
             }
             return View(patient);
             
         }
+
+        //EDIT PATIENT FORM
 
         [HttpGet]
         public async Task<IActionResult> Edit(int id)
@@ -84,6 +90,8 @@ namespace DentalClinicManagement.Controllers
             }
                 return View(patient);                   
         }
+
+        //UPDATE PATIENT RECORD
 
         [HttpPost]
         [ValidateAntiForgeryToken]
