@@ -22,9 +22,6 @@ namespace DentalClinicManagement.Models
         public string? ContactNumber { get; set; }
         public DateTime DateRegistered { get; set; } = DateTime.Now;
 
-        internal int ToString(object age)
-        {
-            throw new NotImplementedException();
-        }
+       
     }
 }

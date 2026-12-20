@@ -12,5 +12,44 @@ namespace DentalClinicManagement.Data
         public DbSet<Service> Services { get; set; }
         public DbSet<Personnel> Personnels { get; set; }
 
+        //Appointment Management
+        public DbSet<Appointment> Appointments { get; set; }
+        public DbSet<AppointmentService> AppointmentService { get; set; }
+
+
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            base.OnModelCreating(modelBuilder);
+
+            // Appointment - Patient (Optional relationship)
+            modelBuilder.Entity<Appointment>()
+                .HasOne<Patient>()
+                .WithMany()
+                .HasForeignKey(a => a.PatientId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            // Appointment - Dentist (Personnel)
+            modelBuilder.Entity<Appointment>()
+                .HasOne(a => a.Dentist)
+                .WithMany()
+                .HasForeignKey(a => a.DentistId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            // AppointmentService - Appointment
+            modelBuilder.Entity<AppointmentService>()
+                .HasOne(aps => aps.Appointment)
+                .WithMany(a => a.AppointmentServices)
+                .HasForeignKey(aps => aps.AppointmentId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            // AppointmentService - Service
+            modelBuilder.Entity<AppointmentService>()
+                .HasOne(aps => aps.Service)
+                .WithMany()
+                .HasForeignKey(aps => aps.ServiceId)
+                .OnDelete(DeleteBehavior.Restrict);
+        }
+
+
     }
 }

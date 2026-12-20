@@ -37,12 +37,23 @@
     </div>
 
     <div id="dentistSchedule" style="display:none;">
-        <h5>Dentist Duty Schedule</h5>
+        <h5>Personnel Work Schedule</h5>
 
         <div class="mb-3">
             <label asp-for="DutyDays" class="form-label">Duty Days</label>
-            <input asp-for="DutyDays" class="form-control"
-                   placeholder="e.g. Monday, Wednesday, Friday" />
+
+            <select id="DutyDaysSelect" class="form-select">
+                <option value="">-- Select Duty Days --</option>
+                <option value="Monday, Wednesday, Friday">Monday, Wednesday, Friday (MWF)</option>
+                <option value="Tuesday, Thursday, Saturday">Tuesday, Thursday, Saturday (TThS)</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <input asp-for="DutyDays" id="DutyDays"
+                   class="form-control mt-2"
+                   placeholder="Enter custom duty days" />
+
+            <span asp-validation-for="DutyDays" class="text-danger"></span>
         </div>
 
         <div class="mb-3">
@@ -62,24 +73,5 @@
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
-
-    <script>
-        const positionSelect = document.getElementById("Position");
-        const dentistSchedule = document.getElementById("dentistSchedule");
-
-        function toggleDentistSchedule() {
-            if (positionSelect.value === "Dentist") {
-                dentistSchedule.style.display = "block";
-            } else {
-                dentistSchedule.style.display = "none";
-
-                document.getElementById("DutyDays").value = "";
-                document.getElementById("StartTime").value = "";
-                document.getElementById("EndTime").value = "";
-            }
-        }
-
-        positionSelect.addEventListener("change", toggleDentistSchedule);
-        toggleDentistSchedule();
-    </script>
+    <script src="~/js/personnel.js"></script>
 }

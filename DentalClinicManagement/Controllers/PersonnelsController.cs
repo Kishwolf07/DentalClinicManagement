@@ -46,6 +46,7 @@ namespace DentalClinicManagement.Controllers
         }
 
         //save personnel record
+
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(Personnel personnel)
@@ -55,17 +56,25 @@ namespace DentalClinicManagement.Controllers
                 personnel.DateRegistered = DateTime.Now;
                 personnel.IsActive = true;
 
+                // Assign default work schedule for Secretary
+                if (personnel.Position == "Secretary")
+                {
+                    personnel.DutyDays = "Monday, Tuesday, Wednesday, Thursday, Friday, Saturday";
+                    personnel.StartTime = new TimeSpan(8, 0, 0);
+                    personnel.EndTime = new TimeSpan(17, 0, 0);
+                }
+
                 _context.Personnels.Add(personnel);
                 await _context.SaveChangesAsync();
 
                 TempData["SuccessMessage"] = "Personnel added successfully!";
 
                 return RedirectToAction(nameof(Index));
-
-
             }
+
             return View(personnel);
         }
+
         //display personnel details
         [HttpGet]
         public async Task<IActionResult> Details(int? id)
@@ -134,11 +143,11 @@ namespace DentalClinicManagement.Controllers
                     existingPersonnel.StartTime = personnel.StartTime;
                     existingPersonnel.EndTime = personnel.EndTime;
                 }
-                else
+                else if (personnel.Position == "Secretary")
                 {
-                    existingPersonnel.DutyDays = null;
-                    existingPersonnel.StartTime = null;
-                    existingPersonnel.EndTime = null;
+                    existingPersonnel.DutyDays = "Monday, Tuesday, Wednesday, Thursday, Friday, Saturday";
+                    existingPersonnel.StartTime = new TimeSpan(8, 0, 0);
+                    existingPersonnel.EndTime = new TimeSpan(17, 0, 0);
                 }
 
                 await _context.SaveChangesAsync();
