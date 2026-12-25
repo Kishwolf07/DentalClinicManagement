@@ -26,7 +26,7 @@
                    name="searchString"
                    value="@ViewBag.SearchString"
                    class="form-control me-2"
-                   placeholder="Search by Patient ID or Name" />
+                   placeholder="Search by Patient Name" />
 
             <button type="submit" class="btn btn-primary">
                 Search
@@ -50,8 +50,7 @@ else
 {
     <table class="table table-bordered table-striped">
         <thead>
-            <tr>
-                <th>Patient ID</th>
+            <tr>              
                 <th>Full Name</th>
                 <th>Age</th>
                 <th>Contact Number</th>
@@ -63,7 +62,6 @@ else
             @foreach (var patient in Model)
             {
                 <tr>
-                    <td>@patient.PatientId</td>
                     <td>@patient.FullName</td>
                     <td>@patient.Age.ToString()</td>
                     <td>@patient.ContactNumber</td>

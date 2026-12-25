@@ -29,7 +29,7 @@
                    name="searchString"
                    value="@ViewBag.SearchString"
                    class="form-control me-2"
-                   placeholder="Search by Service ID or Name" />
+                   placeholder="Search by Service Name" />
 
             <button type="submit" class="btn btn-primary">
                 Search
@@ -74,7 +74,6 @@ else
     <table class="table table-bordered table-striped">
         <thead>
             <tr>
-                <th>Service ID</th>
                 <th>Service Name</th>
                 <th>Service Cost</th>
                 <th>Actions</th>
@@ -84,7 +83,6 @@ else
             @foreach (var service in Model)
             {
                 <tr>
-                    <td>@service.ServiceId</td>
                     <td>@service.ServiceName</td>
                     <td>₱@service.ServiceCost.ToString("N2")</td>
                     <td>

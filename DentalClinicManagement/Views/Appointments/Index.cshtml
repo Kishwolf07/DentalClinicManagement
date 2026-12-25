@@ -6,24 +6,38 @@
 
 <h2>Appointment Management</h2>
 
-<div class="mb-3">
+<div class="d-flex justify-content-between align-items-center mb-3">
+
     <a asp-action="Create" class="btn btn-primary">
         Add Appointment
     </a>
+
+    <form asp-action="Index" method="get" class="d-flex">
+        <input type="text"
+               name="searchString"
+               value="@ViewBag.SearchString"
+               class="form-control me-2"
+               placeholder="Search ID, patient name, or contact" />
+
+        <button type="submit" class="btn btn-primary">
+            Search
+        </button>
+
+        <a asp-action="Index" class="btn btn-secondary ms-2">
+            Clear
+        </a>
+    </form>
+
 </div>
 
 <table class="table table-bordered table-striped">
     <thead>
         <tr>
-            <th>Appointment ID</th>
             <th>Patient Name</th>
-            <th>Contact Number</th>
             <th>Dentist</th>
             <th>Appointment Date</th>
-            <th>Appointment Time</th>
-            <th>Duration</th>
-            <th>Services</th>
             <th>Status</th>
+            <th>Action</th>
         </tr>
     </thead>
 
@@ -33,27 +47,92 @@
             foreach (var appointment in Model)
             {
                 <tr>
-                    <td>@appointment.AppointmentId</td>
                     <td>@appointment.PatientName</td>
-                    <td>@appointment.ContactNumber</td>
                     <td>@appointment.Dentist?.FullName</td>
                     <td>@appointment.AppointmentDateTime.ToString("MMMM dd, yyyy")</td>
-                    <td>@appointment.AppointmentDateTime.ToString("hh:mm tt")</td>
-                    <td>@appointment.DurationMinutes minutes</td>
                     <td>
-                        @foreach (var item in appointment.AppointmentServices)
+                        @appointment.Status
+
+                        @if (appointment.Status == "Pending" &&
+                                        DateTime.Now >= appointment.AppointmentDateTime.AddMinutes(15))
                         {
-                            <div>@item.Service?.ServiceName</div>
+                            <span class="badge bg-warning text-dark ms-1">
+                                Overdue
+                            </span>
                         }
                     </td>
-                    <td>@appointment.Status</td>
+                    <td>
+                        <a asp-action="Details"
+                           asp-route-id="@appointment.AppointmentId"
+                           class="btn btn-info btn-sm">
+                            View
+                        </a>
+
+                        @if (appointment.Status == "Pending" ||
+                                        appointment.Status == "Confirmed")
+                        {
+                            <a asp-action="Edit"
+                               asp-route-id="@appointment.AppointmentId"
+                               class="btn btn-warning btn-sm">
+                                Edit
+                            </a>
+                        }
+                        @if (appointment.Status == "Pending")
+                        {
+                            <form asp-action="ConfirmArrival"
+                                  asp-route-id="@appointment.AppointmentId"
+                                  method="post"
+                                  class="d-inline">
+
+                                @Html.AntiForgeryToken()
+
+
+                                <button type="submit" class="btn btn-success btn-sm">
+                                    Confirm Arrival
+                                </button>
+                            </form>
+                        }
+                        @if (appointment.Status == "Pending" ||
+                                        appointment.Status == "Confirmed")
+                        {
+                            <form asp-action="Cancel"
+                                  asp-route-id="@appointment.AppointmentId"
+                                  method="post"
+                                  class="d-inline">
+
+                                @Html.AntiForgeryToken()
+
+                                <button type="submit" class="btn btn-danger btn-sm"
+                                        onclick="return confirm('Are you sure you want to cancel this appointment?');">
+                                    Cancel
+                                </button>
+                            </form>
+                        }
+                        @if (appointment.Status == "Pending" &&
+                                        DateTime.Now >= appointment.AppointmentDateTime.AddMinutes(15))
+                        {
+                            <form asp-action="MarkNoShow"
+                                  asp-route-id="@appointment.AppointmentId"
+                                  method="post"
+                                  class="d-inline">
+
+                                @Html.AntiForgeryToken()
+
+                                <button type="submit"
+                                        class="btn btn-dark btn-sm"
+                                        onclick="return confirm('Mark this appointment as No Show?');">
+                                    No Show
+                                </button>
+                            </form>
+                        }
+                    </td>
                 </tr>
             }
         }
         else
         {
             <tr>
-                <td colspan="9" class="text-center">
+                <td colspan="5" class="text-center">
                     No appointment records found.
                 </td>
             </tr>

@@ -1,0 +1,85 @@
+﻿@model DentalClinicManagement.Models.AppointmentCreateViewModel
+@{
+    ViewData["Title"] = "Edit Appointment";
+}
+
+<h2>Edit Appointment</h2>
+
+<form asp-action="Edit" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+    <div class="mb-3">
+        <label asp-for="PatientName" class="form-label"></label>
+        <input asp-for="PatientName" class="form-control"/>
+        <span asp-validation-for="PatientName" class="text-danger"></span>
+    </div>
+        
+    <div class="mb-3">
+        <label asp-for="ContactNumber" class="form-label">Contact Number</label>
+        <input asp-for="ContactNumber" class="form-control" />
+        <span asp-validation-for="ContactNumber" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="DentistId" class="form-label">Dentist</label>
+        <select asp-for="DentistId" class="form-select">
+            <option value="">-- Select Dentist --</option>
+            @foreach (var dentist in ViewBag.Dentists)
+            {
+                <option value="@dentist.PersonnelId">@dentist.FullName</option>
+            }
+        </select>
+        <span asp-validation-for="DentistId" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="AppointmentDateTime" class="form-label">Appointment Date and Time</label>
+        <input asp-for="AppointmentDateTime" type="datetime-local" class="form-control" />
+        <span asp-validation-for="AppointmentDateTime" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="DurationMinutes" class="form-label">Duration (Minutes)</label>
+        <input asp-for="DurationMinutes" type="number" class="form-control" />
+        <span asp-validation-for="DurationMinutes" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Services</label>
+
+        @foreach (var service in ViewBag.Services)
+        {
+            <div class="form-check">
+                <input type="checkbox"
+                       name="SelectedServiceIds"
+                       value="@service.ServiceId"
+                       class="form-check-input"
+                       id="service_@service.ServiceId"
+                       @(Model.SelectedServiceIds.Contains(service.ServiceId) ? "checked" : "") />
+
+                <label class="form-check-label" for="service_@service.ServiceId">
+                    @service.ServiceName - ₱@service.ServiceCost
+                </label>
+            </div>
+        }
+        <span asp-validation-for="SelectedServiceIds"
+              class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Remarks" class="form-label">Remarks</label>
+        <textarea asp-for="Remarks" class="form-control"></textarea>
+        <span asp-validation-for="Remarks" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Save Changes</button>
+    <a asp-action="Index" class="btn btn-secondary">Back</a>
+
+</form>
+
+@section Scripts{
+@{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+    <!--<script src="~/js/appointment.js"></script>-->
+}

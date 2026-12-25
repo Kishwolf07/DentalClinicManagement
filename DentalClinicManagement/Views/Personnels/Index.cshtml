@@ -28,7 +28,7 @@
                    name="searchString"
                    value="@ViewBag.SearchString"
                    class="form-control me-2"
-                   placeholder="Search by Personnel ID or Name" />
+                   placeholder="Search by Personnel Name" />
 
             <button type="submit" class="btn btn-primary">
                 Search
@@ -72,7 +72,6 @@ else
     <table class="table table-bordered table-striped">
         <thead>
             <tr>
-                <th>Personnel ID</th>
                 <th>Full Name</th>
                 <th>Position</th>
                 <th>Duty Days</th>
@@ -84,7 +83,6 @@ else
             @foreach (var personnel in Model)
             {
                 <tr>
-                    <td>@personnel.PersonnelId</td>
                     <td>@personnel.FullName</td>
                     <td>@personnel.Position</td>
                     <td>@(personnel.DutyDays ?? "Not assigned")</td>
