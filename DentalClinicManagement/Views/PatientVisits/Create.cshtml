@@ -1,0 +1,71 @@
+﻿@model DentalClinicManagement.Models.PatientVisitCreateViewModel
+
+@{
+    ViewData["Title"] = "Register Walk-in";
+}
+
+<h2>Register Walk-in Visit</h2>
+<hr />
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Create" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="form-group mb-3">
+                <label asp-for="PatientId" class="form-label">
+                    Select Patient
+                </label>
+
+                <select asp-for="PatientId" asp-items="ViewBag.PatientId" class="form-select">
+                    <option value="">-- Select Patient --</option>
+                </select>
+
+                <span asp-validation-for="PatientId" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="PriorityLevel" class="form-label">Priority Level</label>
+
+                <select asp-for="PriorityLevel" class="form-select">
+                    <option value="Normal">Normal</option>
+                    <option value="Emergency">Emergency</option>
+                </select>
+
+                <span asp-validation-for="PriorityLevel" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="EstimatedDurationMinutes"
+                       class="form-label">
+                    Estimated Duration (Minutes)
+                </label>
+
+                <input asp-for="EstimatedDurationMinutes"
+                       class="form-control"
+                       type="number"
+                       min="1"
+                       max="480"
+                       placeholder="Enter estimated minutes" />
+
+                <span asp-validation-for="EstimatedDurationMinutes"
+                      class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                Register Walk-in
+            </button>
+
+            <a asp-action="Index"
+               class="btn btn-secondary">
+                Back
+            </a>
+
+        </form>
+    </div>
+</div>
+
+@section Scripts{
+@{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

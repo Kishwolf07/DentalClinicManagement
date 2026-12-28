@@ -128,6 +128,49 @@ namespace DentalClinicManagement.Migrations
                     b.ToTable("Patients");
                 });
 
+            modelBuilder.Entity("DentalClinicManagement.Models.PatientVisit", b =>
+                {
+                    b.Property<int>("VisitId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("VisitId"));
+
+                    b.Property<DateTime>("ArrivalTime")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("ConsultationEndTime")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("ConsultationStartTime")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int?>("DentistId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("EstimatedDurationMinutes")
+                        .HasColumnType("int");
+
+                    b.Property<int>("PatientId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("PriorityLevel")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("VisitId");
+
+                    b.HasIndex("DentistId");
+
+                    b.HasIndex("PatientId");
+
+                    b.ToTable("PatientVisits");
+                });
+
             modelBuilder.Entity("DentalClinicManagement.Models.Personnel", b =>
                 {
                     b.Property<int>("PersonnelId")
@@ -200,7 +243,7 @@ namespace DentalClinicManagement.Migrations
 
             modelBuilder.Entity("DentalClinicManagement.Models.Appointment", b =>
                 {
-                    b.HasOne("DentalClinicManagement.Models.Personnel", null)
+                    b.HasOne("DentalClinicManagement.Models.Personnel", "Dentist")
                         .WithMany()
                         .HasForeignKey("DentistId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -210,21 +253,50 @@ namespace DentalClinicManagement.Migrations
                         .WithMany()
                         .HasForeignKey("PatientId")
                         .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("Dentist");
                 });
 
             modelBuilder.Entity("DentalClinicManagement.Models.AppointmentService", b =>
                 {
-                    b.HasOne("DentalClinicManagement.Models.Appointment", null)
-                        .WithMany()
+                    b.HasOne("DentalClinicManagement.Models.Appointment", "Appointment")
+                        .WithMany("AppointmentServices")
                         .HasForeignKey("AppointmentId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("DentalClinicManagement.Models.Service", null)
+                    b.HasOne("DentalClinicManagement.Models.Service", "Service")
                         .WithMany()
                         .HasForeignKey("ServiceId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
+
+                    b.Navigation("Appointment");
+
+                    b.Navigation("Service");
+                });
+
+            modelBuilder.Entity("DentalClinicManagement.Models.PatientVisit", b =>
+                {
+                    b.HasOne("DentalClinicManagement.Models.Personnel", "Dentist")
+                        .WithMany()
+                        .HasForeignKey("DentistId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("DentalClinicManagement.Models.Patient", "Patient")
+                        .WithMany()
+                        .HasForeignKey("PatientId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Dentist");
+
+                    b.Navigation("Patient");
+                });
+
+            modelBuilder.Entity("DentalClinicManagement.Models.Appointment", b =>
+                {
+                    b.Navigation("AppointmentServices");
                 });
 #pragma warning restore 612, 618
         }
