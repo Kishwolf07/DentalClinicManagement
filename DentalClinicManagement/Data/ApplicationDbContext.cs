@@ -16,6 +16,7 @@ namespace DentalClinicManagement.Data
         public DbSet<Appointment> Appointments { get; set; }
         public DbSet<AppointmentService> AppointmentService { get; set; }
         public DbSet<PatientVisit> PatientVisits { get; set; }
+        public DbSet<PatientVisitService> PatientVisitServices { get; set; }
 
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -62,6 +63,22 @@ namespace DentalClinicManagement.Data
                 .HasOne(pv => pv.Dentist)
                 .WithMany()
                 .HasForeignKey(pv => pv.DentistId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            // PatientVisitService - PatientVisit
+
+            modelBuilder.Entity<PatientVisitService>()
+                .HasOne(pvs => pvs.PatientVisit)
+                .WithMany(pv => pv.PatientVisitServices)
+                .HasForeignKey(pvs => pvs.VisitId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            // PatientVisitService - Service
+
+            modelBuilder.Entity<PatientVisitService>()
+                .HasOne(pvs => pvs.Service)
+                .WithMany()
+                .HasForeignKey(pvs => pvs.ServiceId)
                 .OnDelete(DeleteBehavior.Restrict);
         }
 

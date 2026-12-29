@@ -13,5 +13,8 @@ namespace DentalClinicManagement.Models
         [Required]
         [Range(1, 480, ErrorMessage = "Estimated duration must between 1 and 480 minutes. ")]
         public int EstimatedDurationMinutes { get; set; }
+
+        public List<int> SelectedServiceIds { get; set; } = new List<int>();
     }
+
 }

@@ -1,19 +1,38 @@
 ﻿@model IEnumerable<DentalClinicManagement.Models.PatientVisit>
+
 @{
     ViewData["Title"] = "Walk-in Management";
 }
+
 <h2>Walk-in Management</h2>
 
 <div class="d-flex justify-content-between align-items-center mb-3">
     <a asp-action="Create" class="btn btn-primary">
-        Register Walk-in Patient 
+        Register Walk-in Patient
     </a>
+
+    <form asp-action="Index" method="get" class="d-flex">
+        <input type="text"
+               name="searchString"
+               value="@ViewBag.SearchString"
+               class="form-control me-2"
+               placeholder="Search patient name..." />
+
+        <button type="submit" class="btn btn-primary">
+            Search
+        </button>
+
+        <a asp-action="Index" class="btn btn-secondary ms-2">
+            Clear
+        </a>
+    </form>
 </div>
 
 <table class="table table-bordered table-striped">
     <thead>
         <tr>
             <th>Patient Name</th>
+            <th>Requested Services</th>
             <th>Arrival Time</th>
             <th>Priority</th>
             <th>Assigned Dentist</th>
@@ -21,32 +40,220 @@
             <th>Action</th>
         </tr>
     </thead>
+
     <tbody>
         @foreach (var visit in Model)
         {
             <tr>
                 <td>@visit.Patient?.FullName</td>
+
+                <td>
+                    @if (visit.PatientVisitServices != null && visit.PatientVisitServices.Any())
+                    {
+                @string.Join(", ", visit.PatientVisitServices
+                                .Select(pvs => pvs.Service?.ServiceName)
+                                .Where(name => !string.IsNullOrEmpty(name)))
+                                }
+                    else
+                    {
+                        <span class="text-muted">No services</span>
+                    }
+                </td>
+
                 <td>@visit.ArrivalTime.ToString("MMM dd, yyyy hh:mm tt")</td>
                 <td>@visit.PriorityLevel</td>
                 <td>@(visit.Dentist?.FullName ?? "Not Assigned")</td>
                 <td>@visit.Status</td>
+
                 <td>
-                    @if (visit.Status == "Waiting" && visit.PriorityLevel != "Emergency")
+                    @if (visit.Status == "Waiting")
                     {
-                        <form asp-action="AssignEmergency" asp-route-id="@visit.VisitId"
-                              method="post">
-                              @Html.AntiForgeryToken()
-                          <button type="submit" class="btn btn-danger btn-sm">
-                              Mark Emergency
-                          </button>
+                        <a asp-action="Details"
+                           asp-route-id="@visit.VisitId"
+                           class="btn btn-info btn-sm mb-1">
+                            View
+                        </a>
+
+                        <a asp-action="Edit"
+                           asp-route-id="@visit.VisitId"
+                           class="btn btn-warning btn-sm mb-1">
+                            Edit
+                        </a>
+
+                        @if (visit.DentistId == null)
+                        {
+                            <button type="button"
+                                    class="btn btn-primary btn-sm mb-1"
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#assignDentistModal-@visit.VisitId">
+                                Assign Dentist
+                            </button>
+                        }
+
+                        @if (visit.PriorityLevel != "Emergency")
+                        {
+                            <form asp-action="AssignEmergency"
+                                  asp-route-id="@visit.VisitId"
+                                  method="post"
+                                  class="d-inline">
+                                @Html.AntiForgeryToken()
+
+                                <button type="submit"
+                                        class="btn btn-secondary btn-sm">
+                                    Mark Emergency
+                                </button>
+                            </form>
+                        }
+
+                        <form asp-action="CancelVisit"
+                              asp-route-id="@visit.VisitId"
+                              method="post"
+                              class="d-inline">
+                            @Html.AntiForgeryToken()
+
+                            <button type="submit" class="btn btn-danger btn-sm">
+                                Cancel
+                            </button>
                         </form>
                     }
                     else
                     {
-                        <span class="text-muted">No Action</span>
+                        <a asp-action="Details"
+                           asp-route-id="@visit.VisitId"
+                           class="btn btn-info btn-sm mb-1">
+                            View
+                        </a>
                     }
                 </td>
             </tr>
         }
     </tbody>
 </table>
+
+<!-- Assigned Dentist Modals -->
+@foreach (var visit in Model.Where(v => v.Status == "Waiting" && v.DentistId == null))
+{
+    <div class="modal fade"
+         id="assignDentistModal-@visit.VisitId"
+         tabindex="-1">
+
+        <div class="modal-dialog">
+            <div class="modal-content">
+
+                <form asp-action="AssignDentist" method="post">
+                    @Html.AntiForgeryToken()
+
+                    <div class="modal-header">
+                        <h5 class="modal-title">Assign Dentist</h5>
+
+                        <button type="button"
+                                class="btn-close"
+                                data-bs-dismiss="modal">
+                        </button>
+                    </div>
+
+                    <div class="modal-body">
+
+                        <div asp-validation-summary="All"
+                             class="text-danger">
+                        </div>
+
+                        <input type="hidden"
+                               name="VisitId"
+                               value="@visit.VisitId" />
+
+                        <label class="form-label">Select Dentist</label>
+
+                        <select name="Dentistid"
+                                class="form-select"
+                                required>
+
+                            <option value="">-- Select Dentist --</option>
+
+                            @foreach (var dentist in ViewBag.Dentists)
+                            {
+                                <option value="@dentist.PersonnelId">
+                                    @dentist.FullName
+                                </option>
+                            }
+
+                        </select>
+
+                        @if (TempData["AssignDentistError"] != null &&
+                                            TempData["OpenAssignDentistModal"]?.ToString() == visit.VisitId.ToString())
+                        {
+                            <div class="alert alert-danger alert-dismissible fade show mt-2 assign-dentist-error"
+                                 role="alert">
+
+                                @TempData["AssignDentistError"]
+
+                                <button type="button"
+                                        class="btn-close"
+                                        data-bs-dismiss="alert">
+                                </button>
+                            </div>
+                        }
+
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button"
+                                class="btn btn-secondary"
+                                data-bs-dismiss="modal">
+                            Close
+                        </button>
+
+                        <button type="submit"
+                                class="btn btn-primary">
+                            Assign Dentist
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+        </div>
+    </div>
+}
+
+<!-- Clear previous modal errors when closed -->
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        document.querySelectorAll('[id^="assignDentistModal-"]').forEach(function (modalElement) {
+
+            modalElement.addEventListener("hidden.bs.modal", function () {
+
+                var errorMessage = modalElement.querySelector(".assign-dentist-error");
+
+                if (errorMessage) {
+                    errorMessage.remove();
+                }
+
+            });
+
+        });
+
+    });
+</script>
+
+<!-- Automatically reopen modal after validation error -->
+@if (TempData["OpenAssignDentistModal"] != null)
+{
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            var visitId = '@TempData["OpenAssignDentistModal"]';
+
+            var modalElement = document.getElementById(
+                "assignDentistModal-" + visitId
+            );
+
+            if (modalElement) {
+                var modal = new bootstrap.Modal(modalElement);
+                modal.show();
+            }
+
+        });
+    </script>
+}

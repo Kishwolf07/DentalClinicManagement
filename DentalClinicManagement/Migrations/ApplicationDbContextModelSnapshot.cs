@@ -171,6 +171,29 @@ namespace DentalClinicManagement.Migrations
                     b.ToTable("PatientVisits");
                 });
 
+            modelBuilder.Entity("DentalClinicManagement.Models.PatientVisitService", b =>
+                {
+                    b.Property<int>("PatientVisitServiceId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("PatientVisitServiceId"));
+
+                    b.Property<int>("ServiceId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("VisitId")
+                        .HasColumnType("int");
+
+                    b.HasKey("PatientVisitServiceId");
+
+                    b.HasIndex("ServiceId");
+
+                    b.HasIndex("VisitId");
+
+                    b.ToTable("PatientVisitServices");
+                });
+
             modelBuilder.Entity("DentalClinicManagement.Models.Personnel", b =>
                 {
                     b.Property<int>("PersonnelId")
@@ -294,9 +317,33 @@ namespace DentalClinicManagement.Migrations
                     b.Navigation("Patient");
                 });
 
+            modelBuilder.Entity("DentalClinicManagement.Models.PatientVisitService", b =>
+                {
+                    b.HasOne("DentalClinicManagement.Models.Service", "Service")
+                        .WithMany()
+                        .HasForeignKey("ServiceId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("DentalClinicManagement.Models.PatientVisit", "PatientVisit")
+                        .WithMany("PatientVisitServices")
+                        .HasForeignKey("VisitId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("PatientVisit");
+
+                    b.Navigation("Service");
+                });
+
             modelBuilder.Entity("DentalClinicManagement.Models.Appointment", b =>
                 {
                     b.Navigation("AppointmentServices");
+                });
+
+            modelBuilder.Entity("DentalClinicManagement.Models.PatientVisit", b =>
+                {
+                    b.Navigation("PatientVisitServices");
                 });
 #pragma warning restore 612, 618
         }

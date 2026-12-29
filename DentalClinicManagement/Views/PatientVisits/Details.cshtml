@@ -1,0 +1,66 @@
+﻿@model DentalClinicManagement.Models.PatientVisit
+
+@{
+    ViewData["Title"] = "Walk-in Details";
+}
+
+<h2>Walk-in Details</h2>
+<hr />
+
+<div class="row">
+    <div class="col-md-6">
+
+        <dl class="row">
+            <dt class="col-sm-4">Patient Name</dt>
+            <dd class="col-sm-8">@Model.Patient?.FullName</dd>
+
+            <dt class="col-sm-4">Arrival Time</dt>
+            <dd class="col-sm-8">
+                @Model.ArrivalTime.ToString("MMM dd, yyyy hh:mm tt")
+            </dd>
+
+            <dt class="col-sm-4">Priority Level</dt>
+            <dd class="col-sm-8">@Model.PriorityLevel</dd>
+
+            <dt class="col-sm-4">Estimated Duration</dt>
+            <dd class="col-sm-8">@Model.EstimatedDurationMinutes minutes</dd>
+
+            <dt class="col-sm-4">Requested Services</dt>
+            <dd class="col-sm-8">
+                @if (Model.PatientVisitServices.Any())
+                {
+                @string.Join(", ", Model.PatientVisitServices
+                                .Select(pvs => pvs.Service?.ServiceName)
+                                .Where(name => !string.IsNullOrEmpty(name)))
+                                }
+                else
+                {
+                    <span class="text-muted">No services</span>
+                }
+            </dd>
+
+            <dt class="col-sm-4">Assigned Dentist</dt>
+            <dd class="col-sm-8">
+                @(Model.Dentist?.FullName ?? "Not Assigned")
+            </dd>
+
+            <dt class="col-sm-4">Status</dt>
+            <dd class="col-sm-8">@Model.Status</dd>
+
+            <dt class="col-sm-4">Consultation Start</dt>
+            <dd class="col-sm-8">
+                @(Model.ConsultationStartTime?.ToString("MMM dd, yyyy hh:mm tt") ?? "Not Started")
+            </dd>
+
+            <dt class="col-sm-4">Consultation End</dt>
+            <dd class="col-sm-8">
+                @(Model.ConsultationEndTime?.ToString("MMM dd, yyyy hh:mm tt") ?? "Not Completed")
+            </dd>
+        </dl>
+
+        <a asp-action="Index" class="btn btn-secondary">
+            Back
+        </a>
+
+    </div>
+</div>

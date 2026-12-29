@@ -1,0 +1,31 @@
+﻿@model DentalClinicManagement.Models.PatientVisitAssignDentistViewModel
+@{
+    ViewData["Title"] = "Assign Dentist";
+}
+<h2>Assign Dentist</h2>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <form asp-action="AssignDentist" method="post">
+            @Html.AntiForgeryToken()
+
+            <input type="hidden" asp-for="VisitId" />
+            <div class="mb-3">
+                <label asp-for="Dentistid" class="form-label">
+                    Select Dentist
+                </label>
+
+                <select asp-for="Dentistid" asp-items="ViewBag.DentistId" class="form-select">
+                    <option value="">-- Select Dentist --</option>
+                </select>
+
+                <span asp-validation-for="Dentistid" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                Assign Dentist
+            </button>
+            <a asp-action="Index" class="btn btn-secondary">Back</a>
+        </form>
+    </div>
+</div>

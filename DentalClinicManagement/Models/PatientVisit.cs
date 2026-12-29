@@ -34,5 +34,8 @@ namespace DentalClinicManagement.Models
         //consultation information
         public DateTime? ConsultationStartTime {  get; set; }
         public DateTime? ConsultationEndTime { get; set; }
+
+        public ICollection<PatientVisitService> PatientVisitServices { get; set; }
+         = new List<PatientVisitService>();
     }
 }
